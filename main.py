@@ -16,12 +16,20 @@ def main():
         print("3. View Pending Tasks")
         print("4. View Progress")
         print("5. Exit")
-        choice = input("Enter your choice (1-5): ").strip()
+        try:
+            choice = input("Enter your choice (1-5): ").strip()
+        except EOFError:
+            print("Exiting the program...")
+            break
 
         if choice == "1":
-            title = input("Enter task title: ")
-            description = input("Enter task description: ")
-            due_date = input("Enter due date (YYYY-MM-DD): ")
+            try:
+                title = input("Enter task title: ")
+                description = input("Enter task description: ")
+                due_date = input("Enter due date (YYYY-MM-DD): ")
+            except EOFError:
+                print("Exiting the program...")
+                break
             add_task(title, description, due_date)
             
         elif choice == "2":
@@ -32,9 +40,13 @@ def main():
             for i, task in enumerate(tasks):
                 status = "Done" if task["completed"] else "Pending"
                 print(f"{i + 1}. [{status}] {task['title']} | {task['description']} (Due: {task['due_date']})")
-            user_input = input("Enter the task number to mark as complete: ").strip()
-            if not user_input.isdigit():
-                mark_task_as_complete(int(user_input) - 1) 
+            try:
+                user_input = input("Enter the task number to mark as complete: ").strip()
+            except EOFError:
+                print("Exiting the program...")
+                break
+            if user_input.isdigit():
+                mark_task_as_complete(int(user_input) - 1)
             else:
                 print("Invalid input. Please enter a valid task number.")
                 continue

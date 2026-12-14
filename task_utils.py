@@ -23,7 +23,7 @@ def add_task(title, description, due_date):
     task = {
         "title": title.strip(),
         "description": description.strip(),
-        "due_date": due_date.strip(),
+        "due_date": due_date.strftime("%Y-%m-%d") if isinstance(due_date, datetime) else due_date.strip(),
         "completed": False
     }
     tasks.append(task)

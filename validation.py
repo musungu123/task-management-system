@@ -16,8 +16,15 @@ def validate_task_description(description):
     return True
 
 def validate_due_date(due_date):
-    """Ensure the due date is a datetime object."""
-    if not isinstance(due_date, datetime) or due_date.strip() == "":
-        print(f"Error: Due date must be a valid datetime object.")
+    """Ensure the due date is a datetime object or a valid YYYY-MM-DD string."""
+    if isinstance(due_date, datetime):
+        return True
+    if not isinstance(due_date, str) or due_date.strip() == "":
+        print("Error: Due date must be a valid date in YYYY-MM-DD format.")
+        return False
+    try:
+        datetime.strptime(due_date.strip(), "%Y-%m-%d")
+    except ValueError:
+        print("Error: Due date must be a valid date in YYYY-MM-DD format.")
         return False
     return True
